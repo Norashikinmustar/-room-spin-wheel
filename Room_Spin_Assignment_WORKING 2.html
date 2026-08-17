@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Vparty vs VIP 777 Room Spin</title>
+<style>
+:root{--purple:#8d35ff;--gold:#f6c84b;--bg:#09030f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 15%,#3b1166 0,#12051e 42%,#050207 100%);font-family:Arial,sans-serif;color:#fff;min-height:100vh}
+.app{max-width:1100px;margin:auto;padding:18px;text-align:center}
+h1{margin:4px 0 5px;font-size:clamp(30px,6vw,58px);color:#ffd86a;text-shadow:0 0 20px #8e39ff}
+.subtitle{font-size:clamp(15px,2.5vw,21px);margin:0 0 15px}
+.layout{display:grid;grid-template-columns:minmax(300px,1fr) 360px;gap:20px;align-items:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:-1}}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center}
+.wheel-area{position:relative;width:min(650px,92vw);aspect-ratio:1}
+.pointer{position:absolute;z-index:5;top:-3px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:25px solid transparent;border-right:25px solid transparent;border-top:52px solid #ffd65a;filter:drop-shadow(0 3px 5px #000)}
+.wheel{position:absolute;inset:3%;border-radius:50%;border:12px solid #e4b63c;box-shadow:0 0 0 5px #32143e,0 0 35px #9d32ff;overflow:hidden;transition:transform 4.5s cubic-bezier(.12,.76,.14,1);background:conic-gradient(from -11.25deg,#7626b8 0 45%,#d1a52c 45% 67%,#7626b8 67% 100%)}
+.wheel:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -11.25deg,transparent 0 22deg,rgba(255,255,255,.15) 22deg 23deg);pointer-events:none}
+.label{position:absolute;left:50%;top:50%;z-index:2;transform-origin:0 0;text-align:center;font-weight:900;text-shadow:0 2px 4px #000}
+.label.v{transform:rotate(-42deg) translate(-50%,-50%);width:320px;font-size:clamp(21px,4vw,37px)}
+.label.vip{transform:rotate(70deg) translate(-50%,-50%);width:240px;font-size:clamp(18px,3vw,30px)}
+.label small{display:block;color:#ffd75b;margin-top:5px}
+.center{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);width:105px;height:105px;border-radius:50%;background:#16051f;border:8px solid #f2c84d;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#ffd75b;box-shadow:0 0 20px #000}
+.spin{margin-top:12px;padding:18px 62px;border:0;border-radius:55px;background:linear-gradient(90deg,#8f31ff,#f02bdc);color:#fff;font-size:28px;font-weight:900;cursor:pointer;box-shadow:0 0 28px #c137ff}
+.spin:disabled{opacity:.45}
+.side{background:rgba(18,5,30,.9);border:1px solid #7532a5;border-radius:22px;padding:18px;box-shadow:0 0 25px rgba(147,45,255,.2)}
+.card{padding:15px;border-radius:15px;margin-bottom:12px;text-align:left}
+.vparty{background:linear-gradient(135deg,#6020a5,#923ae2)}
+.vip{background:linear-gradient(135deg,#765708,#d7ae32);color:#140c00}
+.card-title{font-size:18px;font-weight:900}.num{font-size:42px;font-weight:900;line-height:1.05}.remaining{font-size:14px;opacity:.85}
+.bar{height:10px;background:rgba(0,0,0,.3);border-radius:8px;margin-top:8px;overflow:hidden}.fill{height:100%;background:#fff;width:0;transition:width .35s}
+.result{margin-top:12px;padding:18px;border:1px solid #a94ee0;border-radius:15px;background:#08030d;min-height:115px;display:flex;flex-direction:column;justify-content:center}
+.result .small{font-size:14px;opacity:.7}.result .big{font-size:28px;font-weight:900;margin-top:6px}
+.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1;padding:10px;border-radius:10px;border:1px solid #70408a;background:#1b0a29;color:#fff}
+.history{margin-top:12px;text-align:left;max-height:135px;overflow:auto;font-size:13px}.history div{padding:6px;border-bottom:1px solid #30153d}
+.notice{font-size:12px;opacity:.7;margin-top:12px;line-height:1.4}
+.flash{animation:flash .8s ease 2}@keyframes flash{50%{transform:scale(1.03);box-shadow:0 0 40px #ffd84a}}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>🎉 SPIN & FIND YOUR ROOM 🎉</h1>
+<p class="subtitle">Press the button and let the wheel decide!</p>
+
+<div class="layout">
+<section class="stage">
+  <div class="wheel-area">
+    <div class="pointer"></div>
+    <div class="wheel" id="wheel">
+      <div class="label v">VPARTY ROOM<small>65 PAX</small></div>
+      <div class="label vip">VIP 777<small>35 PAX</small></div>
+      <div class="center">SPIN</div>
+    </div>
+  </div>
+  <button class="spin" id="spinBtn">SPIN NOW</button>
+</section>
+
+<aside class="side">
+  <div class="card vparty">
+    <div class="card-title">🟣 VPARTY ROOM</div>
+    <div class="num"><span id="vp">0</span> / 65</div>
+    <div class="remaining"><span id="vpRemain">65</span> spaces remaining</div>
+    <div class="bar"><div class="fill" id="vpBar"></div></div>
+  </div>
+
+  <div class="card vip">
+    <div class="card-title">🟡 VIP 777 ROOM</div>
+    <div class="num"><span id="vip">0</span> / 35</div>
+    <div class="remaining"><span id="vipRemain">35</span> spaces remaining</div>
+    <div class="bar"><div class="fill" id="vipBar"></div></div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="small">PARTICIPANT #1</div>
+    <div class="big">READY TO SPIN</div>
+  </div>
+
+  <div class="actions">
+    <button id="undo">↩ Undo</button>
+    <button id="reset">↻ Reset</button>
+  </div>
+
+  <div class="history" id="history"></div>
+  <div class="notice">VIP 777 can never exceed 35 pax. When VIP 777 is full, every remaining participant is automatically assigned to Vparty Room. Counts are saved on this device.</div>
+</aside>
+</div>
+</div>
+
+<script>
+(function(){
+const VP_MAX=65, VIP_MAX=35;
+let vp=+localStorage.getItem("room_vp")||0;
+let vip=+localStorage.getItem("room_vip")||0;
+let log=JSON.parse(localStorage.getItem("room_log")||"[]");
+let rotation=0, busy=false;
+
+const wheel=document.getElementById("wheel");
+const spinBtn=document.getElementById("spinBtn");
+const result=document.getElementById("result");
+
+function save(){
+ localStorage.setItem("room_vp",vp);
+ localStorage.setItem("room_vip",vip);
+ localStorage.setItem("room_log",JSON.stringify(log));
+}
+function render(){
+ document.getElementById("vp").textContent=vp;
+ document.getElementById("vip").textContent=vip;
+ document.getElementById("vpRemain").textContent=VP_MAX-vp;
+ document.getElementById("vipRemain").textContent=VIP_MAX-vip;
+ document.getElementById("vpBar").style.width=(vp/VP_MAX*100)+"%";
+ document.getElementById("vipBar").style.width=(vip/VIP_MAX*100)+"%";
+ const next=log.length+1;
+ document.querySelector("#result .small").textContent="PARTICIPANT #"+next;
+ if(!busy) document.querySelector("#result .big").textContent="READY TO SPIN";
+ document.getElementById("history").innerHTML=log.slice().reverse().map((x,i)=>
+   "<div><b>Participant #"+(log.length-i)+"</b> — "+x+"</div>").join("");
+ spinBtn.disabled=busy || (vp>=VP_MAX && vip>=VIP_MAX);
+ save();
+}
+function choose(){
+ const a=VP_MAX-vp,b=VIP_MAX-vip;
+ if(b<=0) return "VPARTY ROOM";
+ if(a<=0) return "VIP 777 ROOM";
+ // Allocate according to remaining capacity, while respecting hard limits.
+ return Math.random()*(a+b)<a ? "VPARTY ROOM":"VIP 777 ROOM";
+}
+function beep(){
+ try{
+  const A=window.AudioContext||window.webkitAudioContext;
+  const c=new A(),o=c.createOscillator(),g=c.createGain();
+  o.frequency.value=700; o.type="sine"; g.gain.value=.07;
+  o.connect(g);g.connect(c.destination);o.start();
+  setTimeout(()=>{o.frequency.value=1000},120);
+  setTimeout(()=>{o.stop();c.close()},220);
+ }catch(e){}
+}
+spinBtn.addEventListener("click",function(){
+ if(busy)return;
+ if(vp>=VP_MAX&&vip>=VIP_MAX)return;
+ busy=true;spinBtn.disabled=true;
+ const choice=choose();
+ document.querySelector("#result .small").textContent="PARTICIPANT #"+(log.length+1);
+ document.querySelector("#result .big").textContent="SPINNING…";
+ const turns=7+Math.floor(Math.random()*4);
+ const extra=Math.random()*360;
+ // The visual wheel is mainly for excitement; the assignment is controlled by capacity logic.
+ rotation += turns*360 + extra;
+ wheel.style.transform="rotate("+rotation+"deg)";
+ beep();
+ setTimeout(function(){
+   if(choice==="VIP 777 ROOM") vip++; else vp++;
+   log.push(choice);
+   document.querySelector("#result .big").textContent=choice==="VIP 777 ROOM"?"🟡 VIP 777 ROOM":"🟣 VPARTY ROOM";
+   document.querySelector("#result .small").textContent="PARTICIPANT #"+log.length+" — PLEASE PROCEED";
+   result.classList.add("flash");
+   setTimeout(()=>result.classList.remove("flash"),1700);
+   busy=false;render();
+ },4700);
+});
+document.getElementById("undo").onclick=function(){
+ if(busy||!log.length)return;
+ const x=log.pop();
+ if(x==="VIP 777 ROOM"&&vip>0)vip--; else if(x==="VPARTY ROOM"&&vp>0)vp--;
+ render();
+ document.querySelector("#result .big").textContent="LAST ASSIGNMENT UNDONE";
+};
+document.getElementById("reset").onclick=function(){
+ if(busy)return;
+ if(confirm("Reset all room counts and participant history?")){
+   vp=0;vip=0;log=[];render();
+ }
+};
+render();
+})();
+</script>
+</body>
+</html>
